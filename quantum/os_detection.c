@@ -61,12 +61,13 @@ void make_guess(void) {
         detected_os = OS_LINUX;
         return;
     }
-    if (setups_data.count == 5 && setups_data.last_wlength == 0xFF && setups_data.cnt_ff == 1 && setups_data.cnt_02 == 2) {
+    // macOS: cnt_ff == 1 かつ cnt_02 >= 1 (Macは通常1つの0xFFを送る)
+    if (setups_data.cnt_ff == 1 && setups_data.cnt_02 >= 1) {
         detected_os = OS_MACOS;
         return;
     }
-    if (setups_data.count == 4 && setups_data.cnt_ff == 0 && setups_data.cnt_02 == 2) {
-        // iOS and iPadOS don't have the last 0xFF packet.
+    // iOS: cnt_ff == 0 かつ cnt_02 >= 1 (iOSは0xFFを送らない)
+    if (setups_data.cnt_ff == 0 && setups_data.cnt_02 >= 1) {
         detected_os = OS_IOS;
         return;
     }
