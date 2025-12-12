@@ -68,6 +68,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 // レイヤ―数追加
 #define DYNAMIC_KEYMAP_LAYER_COUNT 10
 
+// VIA/Vialのキーマップをファームウェア更新後も保持するための固定BUILD_ID
+// この値を変更するとEEPROMがリセットされ、キーマップが初期化される
+#define VIA_FIRMWARE_BUILD_ID 0x00ABCDEF
+
 #undef KEYBALL_SCROLL_DIV_DEFAULT
 // マウス、スクロール速度デフォルト値の設定
 #define KEYBALL_SCROLL_DIV_DEFAULT 5 // スクロール速度 (default: 4)
